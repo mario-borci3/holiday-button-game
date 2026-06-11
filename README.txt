@@ -8,4 +8,9 @@ and display the funny picture at the end, but its meant to be used after the tar
 
 Feel free to change the text in the object holiday to whatever you want, its currently set to 'Happy Holidays'.
 
-Program written by Mario Borci 6/11/26
+Program written by Mario Borci 6/10/26
+
+6/11/2026 Update:
+
+Added a built in ps1 file that creates a .exe file with an icon once you are done adding pictures into the folder.
+Just run that and you wont need to have the whole folder, just the exe!

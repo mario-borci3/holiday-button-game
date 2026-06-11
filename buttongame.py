@@ -2,6 +2,15 @@ from PIL import Image
 import customtkinter as ctk
 import random
 import os
+import sys
+
+def resource_path(relative_path):
+	try:
+		base_path = sys._MEIPASS  # PyInstaller one-file temp folder
+	except Exception:
+		base_path = os.path.abspath(".")
+
+	return os.path.join(base_path, relative_path)
 
 count = 0
 ecount = 0
@@ -114,7 +123,7 @@ def spawn_final_popup():						#function to create the final popup image and spaw
 	restart_button.place(x=225, y=500)
 
 def get_random_image():
-	folder = 'popup7'
+	folder = resource_path('popup7')
 
 	image_files = [
 		file for file in os.listdir(folder)
@@ -125,8 +134,8 @@ def get_random_image():
 	image_path = os.path.join(folder, chosen_file)
 
 	return ctk.CTkImage(
-        light_image=Image.open(image_path),
-        dark_image=Image.open(image_path),
+        light_image=Image.open(resource_path(image_path)),
+        dark_image=Image.open(resource_path(image_path)),
         size=(600, 600)
     )
 
@@ -175,8 +184,8 @@ y = int((sh / 2) - (wh / 2))
 app.geometry(f"{ww}x{wh}+{x}+{y}")					#specs window size (formula puts window in middle of screen)
 
 button_obj = ctk.CTkImage(						#create button PHOTO object
-	light_image=Image.open('l_button.png'),				#specifies the light image
-	dark_image=Image.open('d_button.png'),				#specifies the dark image
+	light_image=Image.open(resource_path('l_button.png')),				#specifies the light image
+	dark_image=Image.open(resource_path('d_button.png')),				#specifies the dark image
 	size=(200,200)
 )
 
@@ -227,38 +236,38 @@ labelc.place(x=1,y=1)
 
 
 popup_img1 = ctk.CTkImage(						#greatjob
-	light_image=Image.open("popup1.gif"),
-	dark_image=Image.open("popup1.gif"),
+	light_image=Image.open(resource_path("popup1.gif")),
+	dark_image=Image.open(resource_path("popup1.gif")),
 	size=(200,200)
 )
 
 popup_img2 = ctk.CTkImage(						#oh no!
-	light_image=Image.open("popup2.gif"),
-	dark_image=Image.open("popup2.gif"),
+	light_image=Image.open(resource_path("popup2.gif")),
+	dark_image=Image.open(resource_path("popup2.gif")),
 	size=(200,200)
 )
 
 popup_img3 = ctk.CTkImage(						#its going down for real
-	light_image=Image.open("popup3.gif"),
-	dark_image=Image.open("popup3.gif"),
+	light_image=Image.open(resource_path("popup3.gif")),
+	dark_image=Image.open(resource_path("popup3.gif")),
 	size=(200,200)
 )
 
 popup_img4 = ctk.CTkImage(						#fix it felix
-	light_image=Image.open("popup4.gif"),
-	dark_image=Image.open("popup4.gif"),
+	light_image=Image.open(resource_path("popup4.gif")),
+	dark_image=Image.open(resource_path("popup4.gif")),
 	size=(200,200)
 )
 
 popup_img5 = ctk.CTkImage(						#come on
-	light_image=Image.open("popup5.gif"),
-	dark_image=Image.open("popup5.gif"),
+	light_image=Image.open(resource_path("popup5.gif")),
+	dark_image=Image.open(resource_path("popup5.gif")),
 	size=(200,200)
 )
 
 popup_img6 = ctk.CTkImage(						#you can do it
-	light_image=Image.open("popup6.gif"),
-	dark_image=Image.open("popup6.gif"),
+	light_image=Image.open(resource_path("popup6.gif")),
+	dark_image=Image.open(resource_path("popup6.gif")),
 	size=(200,200)
 )
 
